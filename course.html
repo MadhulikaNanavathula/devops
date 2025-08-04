@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Automation Lab</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-top: 50px;
+            font-size: 32px;
+        }
+
+        select,
+        textarea {
+            margin-top: 20px;
+            font-size: 16px;
+            padding: 10px;
+            width: 50%;
+        }
+
+        #outputBox {
+            margin: 30px auto;
+            width: 60%;
+            height: 150px;
+            border: 1px solid black;
+            background-color: white;
+            padding: 15px;
+            text-align: left;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to Automation Lab</h1>
+
+    <label for="courses"><b>Select a Course:</b></label><br>
+    <select id="courses" onchange="showCourseDetails()">
+        <option value="">-- Choose a Course --</option>
+        <option value="1">Complete Kanban from A to Z + 4 EXTRA Courses</option>
+        <option value="2">Complete GitLab DevOps Bootcamp</option>
+        <option value="3">Ansible for the Absolute Beginner</option>
+        <option value="4">Agile Scrum Fundamentals</option>
+        <option value="5">Agile Fundamentals: Including Scrum & Kanban</option>
+        <option value="6">Docker and Kubernetes for beginners</option>
+        <option value="7">DevOps: Build CI/CD Pipelines</option>
+        <option value="8">Docker Mastery</option>
+        <option value="9">GitLab CI/CD for Beginners</option>
+        <option value="10">Learn DevOps: Docker, K8s, Terraform, Azure</option>
+        <option value="11">Ultimate DevOps Project Implementation</option>
+        <option value="12">Google Cloud DevOps - CI/CD</option>
+    </select>
+
+    <div id="outputBox"></div>
+
+    <script>
+        const courseData = {
+            1: {
+                name: "Complete Kanban from A to Z + 4 EXTRA Courses",
+                link: "https://www.udemy.com/course/kanban-scrum-scrumban-psk-complete-agile-lean-package/?couponCode=MT220725A"
+            },
+            2: {
+                name: "Complete GitLab DevOps Bootcamp: CI/CD, Terraform, Ansible",
+                link: "https://www.udemy.com/course/complete-gitlab-devops-bootcamp-cicd-terraform-ansible/?couponCode=MT220725A"
+            },
+            3: {
+                name: "Ansible for the Absolute Beginner - Hands-On - DevOps",
+                link: "https://www.udemy.com/course/learn-ansible/?couponCode=MT220725A"
+            },
+            4: {
+                name: "Agile Scrum Fundamentals: An Agile Beginner Course",
+                link: "https://www.udemy.com/course/agile-scrum-fundamentals-beginner-course/?couponCode=MT220725A"
+            },
+            5: {
+                name: "Agile Fundamentals: Including Scrum & Kanban",
+                link: "https://www.udemy.com/course/agile-fundamentals-scrum-kanban-scrumban/?couponCode=MT220725A"
+            },
+            6: {
+                name: "Docker and Kubernetes for beginners | DevOps journey",
+                link: "https://www.udemy.com/course/docker-and-kubernetes-for-beginners-devops-journey/?couponCode=MT220725A"
+            },
+            7: {
+                name: "DevOps: Build CI/CD Pipelines using Jenkins, Docker, Sonar",
+                link: "https://www.udemy.com/course/devops-cicd-with-jenkins-maven-gradle-sonarqube-docker-ansible/?couponCode=MT220725A"
+            },
+            8: {
+                name: "Docker Mastery: with Kubernetes +Swarm from a Docker Captain",
+                link: "https://www.udemy.com/course/docker-mastery/?couponCode=MT220725A"
+            },
+            9: {
+                name: "GitLab CI/CD: Pipelines, CI/CD and DevOps for Beginners",
+                link: "https://www.udemy.com/course/gitlab-ci-pipelines-ci-cd-and-devops-for-beginners/?couponCode=MT220725A"
+            },
+            10: {
+                name: "Learn DevOps: Docker, Kubernetes, Terraform and Azure DevOps",
+                link: "https://www.udemy.com/course/devops-with-docker-kubernetes-and-azure-devops/?couponCode=MT220725A"
+            },
+            11: {
+                name: "Ultimate DevOps Project Implementation",
+                link: "https://www.udemy.com/course/ultimate-devops-project-with-resume-preparation/?couponCode=MT220725A"
+            },
+            12: {
+                name: "Google Cloud DevOps - Learn to create CI/CD pipelines in GCP",
+                link: "https://www.udemy.com/course/google-cloud-devops-course/?couponCode=MT220725A"
+            }
+        };
+
+        function showCourseDetails() {
+            const select = document.getElementById("courses");
+            const selected = select.value;
+            const outputBox = document.getElementById("outputBox");
+
+            if (selected && courseData[selected]) {
+                const course = courseData[selected];
+                outputBox.innerHTML = `<strong>${course.name}</strong><br><a href="${course.link}" target="_blank">${course.link}</a>`;
+            } else {
+                outputBox.innerHTML = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
